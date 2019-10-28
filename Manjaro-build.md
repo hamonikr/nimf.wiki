@@ -31,3 +31,6 @@ nimf
 ## 6) system reboot
 
 ![Manjaro](https://github.com/hamonikr/nimf/blob/master/docs/manjaro.png)
+
+# 빌드한 pacman 패키지 다운로드
+* [nimf-2019.08.14-1-any.pkg.tar.xz](https://github.com/hamonikr/nimf/raw/master/archlinux/nimf-2019.08.14-1-any.pkg.tar.xz)
