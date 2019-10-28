@@ -3,8 +3,7 @@
 ## 1) upadte all latest pkgs from pkg manager
 
 ## 2) Install build required pkgs
-sudo pacman -S binutils base-devel 
-sudo pacman -S intltool qt4 libappindicator-gtk3 libhangul anthy librime m17n-lib m17n-db gtk-doc
+sudo pacman -S binutils base-devel intltool qt4 libappindicator-gtk3 libhangul anthy librime m17n-lib m17n-db gtk-doc
 
 ## 3) nimf build
 sudo vi /etc/makepkg.conf
