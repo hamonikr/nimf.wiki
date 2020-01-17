@@ -1,1 +1,18 @@
-Welcome to the nimf wiki!
+# Howto build 
+
+## HamoniKR
+
+[하모니카OS 에서 빌드하기](https://github.com/hamonikr/nimf/wiki/HamoniKR-build)
+- HamoniKR (>= 1.4), ubuntu 18.04, linuxmint (>= 19) 에서 테스트
+
+## Manjaro
+
+[Manjaro 에서 빌드하기](https://github.com/hamonikr/nimf/wiki/Manjaro-build)
+ - Nimf Build after new Manjaro installed (manjaro-gnome-18.1.1-191015-linux53)
+
+## Armbian
+
+[Armbian 에서 빌드하기](https://github.com/hamonikr/nimf/wiki/Armbian-build)
+- OS: Armbian Bionic(kernel 5.3.y)
+- Chipset: Allwinner H3
+- Branch: 2020/01/01 02:00 기준 master
