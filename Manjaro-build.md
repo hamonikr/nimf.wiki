@@ -1,6 +1,6 @@
 # Nimf Build after new Manjaro installed (manjaro-gnome-18.1.1-191015-linux53)
 
-## install from pkg
+## Install from pkg
 
 ### 1) Download and Install
 ```
@@ -26,7 +26,7 @@ nimf
 
 ***
 
-## install from source
+## Install from source
 
 ### 1) upadte all latest pkgs from pkg manager
 
