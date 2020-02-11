@@ -12,8 +12,9 @@ sudo vi /etc/makepkg.conf
 
 CFLAGS="-march=x86-64 -mtune=generic -O2 -pipe -fstack-protector-strong -fno-plt -Wno-error=deprecated-declarations"
 
-cd ~/work/nimf
-
+cd ~/
+https://github.com/hamonikr/nimf.git
+cd ~/nimf
 makepkg
 ```
 ## 4) Install
