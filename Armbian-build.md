@@ -43,3 +43,10 @@ _**주의:**_ _패키지 받고 빌드까지 40분 이상 걸립니다._
 
 현재 이 글도 오렌지파이 PC+에 nimf로 작성하고 있습니다. :smile:
 라즈베리파이 같은 ARM 환경 사용자 분들에게 도움이 되셨으면 좋겠네요.
+
+Update 2020-03-13 
+--
+[davidjung-kr](https://github.com/davidjung-kr) 님이 쉬운 설치를 위해 DEB 패키지를 제공해주셨습니다.
+아래 링크를 참고하세요.
+
+* https://github.com/davidjung-kr/nimf-bin-armhf
