@@ -14,7 +14,7 @@ sudo pacman -S meson ninja qt5-tools
 
 3. build
 ```
-cd manjaro-arm
+cd nimf/manjaro-arm
 makepkg -s
 ```
 4. Install
