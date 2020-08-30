@@ -10,6 +10,11 @@
 [Manjaro 에서 빌드하기](https://github.com/hamonikr/nimf/wiki/Manjaro-build)
  - Nimf Build after new Manjaro installed (manjaro-gnome-18.1.1-191015-linux53)
 
+## 라즈베리파이 Manjaro ARM
+
+[Manjaro ARM 에서 빌드하기](https://github.com/hamonikr/nimf/wiki/Manjaro---RASPBERRY-PI-4-XFCE)
+ - Nimf Build after new Manjaro-RASPBERRY-PI-4-XFCE
+
 ## Armbian
 
 [Armbian 에서 빌드하기](https://github.com/hamonikr/nimf/wiki/Armbian-build)
