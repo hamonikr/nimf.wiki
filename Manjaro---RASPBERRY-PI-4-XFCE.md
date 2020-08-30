@@ -4,7 +4,7 @@ This document describe to build nimf on Manjaro-Arm OS
 
 1. git clone
 ```
-git clone https://github.com/hamonikr/nimf.git
+git clone -b manjaro-arm --single-branch https://github.com/hamonikr/nimf.git
 ```
 
 2. install depend pkgs
