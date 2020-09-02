@@ -21,3 +21,6 @@
 - OS: Armbian Bionic(kernel 5.3.y)
 - Chipset: Allwinner H3
 - Branch: 2020/01/01 02:00 기준 master
+
+## Install CentOS 8 
+[CentOS8 nimf 입력기 빌드,적용 방법](https://blog.naver.com/dfnk5516/222074913406)
