@@ -1,5 +1,8 @@
 # Howto build 
 
+## Ubuntu 20.10
+- [How to Build on Ubuntu 20.10 groovy](https://github.com/hamonikr/nimf/wiki/Build-on-Ubuntu-20.10-groovy)
+
 ## HamoniKR
 
 [하모니카OS 에서 빌드하기](https://github.com/hamonikr/nimf/wiki/HamoniKR-build)
