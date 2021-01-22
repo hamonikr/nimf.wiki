@@ -1,9 +1,7 @@
 라즈베리파이 4에서 nimf 를 사용하는 방법은 다음과 같습니다.
 
 ## APT 저장소 추가
-이전의 저장소가 있는 경우 삭제하고 새로 저장소를 추가합니다.
 ```
-sudo rm -f /etc/apt/sources.list.d/hamonikr.list
 curl -sL https://pkg.hamonikr.org/add-hamonikr-arm64.apt | sudo -E bash -
 ```
 
