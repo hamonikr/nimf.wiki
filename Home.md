@@ -1,4 +1,7 @@
-# Howto build 
+# How to build 
+
+## Ubuntu 22.04
+- [How to Build on Ubuntu 20.04 jammy](https://github.com/hamonikr/nimf/wiki/Build-on-Ubuntu-22.04-jammy)
 
 ## Ubuntu 20.10
 - [How to Build on Ubuntu 20.10 groovy](https://github.com/hamonikr/nimf/wiki/Build-on-Ubuntu-20.10-groovy)

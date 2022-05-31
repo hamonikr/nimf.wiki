@@ -2,7 +2,7 @@
 
 ### 1. Download source from github
 
-```git clone https://github.com/hamonikr/nimf.git```
+```git clone -b before-ubuntu21.10 https://github.com/hamonikr/nimf.git```
 
 ### 2. Install build dependency packages
 
