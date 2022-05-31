@@ -1,4 +1,4 @@
-## How to Build on Ubuntu 20.10 groovy
+## How to Build on Ubuntu 22.04 jammy
 
 ### 1. Download source from github
 
