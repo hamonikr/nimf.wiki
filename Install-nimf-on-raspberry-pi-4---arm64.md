@@ -2,7 +2,7 @@
 
 ## APT 저장소 추가
 ```
-curl -sL https://pkg.hamonikr.org/add-hamonikr-arm64.apt | sudo -E bash -
+wget -qO- https://update.hamonikr.org/add-update-repo.apt | sudo -E bash -
 ```
 
 ## 패키지 설치 및 환경 설정
