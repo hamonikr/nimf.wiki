@@ -16,30 +16,16 @@
 
 ## 📚 문서 가이드
 
-### 🔧 **빌드 및 설치**
-- **[Build Instructions](Build-Instructions)** - 통합 빌드 시스템 사용법
+### 🔧 **설치 및 빌드**
 - **[Installation Guide](Installation-Guide)** - 배포판별 설치 방법
-- **[Docker Build](Docker-Build)** - Docker를 사용한 빌드
+- **[Build Instructions](Build-Instructions)** - 통합 빌드 시스템 사용법
 
 ### ⚙️ **설정 및 사용**
 - **[Configuration](Configuration)** - Nimf 설정 및 사용법
-- **[Keyboard Layouts](Keyboard-Layouts)** - 한글 자판 배열 추가
 - **[Troubleshooting](Troubleshooting)** - 문제 해결 가이드
 
-### 🌍 **배포판별 가이드**
-- **[Ubuntu & Debian](Ubuntu-Debian)** - 데비안 계열 배포판
-- **[Fedora & CentOS](Fedora-CentOS)** - RPM 기반 배포판  
-- **[Arch Linux](Arch-Linux)** - Arch 계열 배포판
-- **[openSUSE](openSUSE)** - openSUSE 배포판
-
-### 🔬 **개발자 가이드**
-- **[Development Setup](Development-Setup)** - 개발 환경 설정
-- **[Architecture](Architecture)** - Nimf 아키텍처
-- **[API Documentation](API-Documentation)** - 개발 API 문서
-
 ### 🎯 **특수 환경**
-- **[ARM Platforms](ARM-Platforms)** - ARM64 지원 플랫폼
-- **[Embedded Systems](Embedded-Systems)** - 임베디드 시스템
+- **[ARM Platforms](ARM-Platforms)** - ARM64/ARM32 지원 플랫폼 (라즈베리파이, Armbian 등)
 
 ## 📦 주요 특징
 
