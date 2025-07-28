@@ -1,32 +1,69 @@
-# How to build 
+# Nimf Wiki
 
-## Ubuntu 22.04
-- [How to Build on Ubuntu 20.04 jammy](https://github.com/hamonikr/nimf/wiki/Build-on-Ubuntu-22.04-jammy)
+**Nimf**는 가볍고 빠르며 확장 가능한 다국어 입력기 프레임워크입니다.
 
-## Ubuntu 20.10
-- [How to Build on Ubuntu 20.10 groovy](https://github.com/hamonikr/nimf/wiki/Build-on-Ubuntu-20.10-groovy)
+![nimf](https://raw.githubusercontent.com/hamonikr/nimf/master/docs/nimf.png)
 
-## HamoniKR
+## 🚀 빠른 시작
 
-[하모니카OS 에서 빌드하기](https://github.com/hamonikr/nimf/wiki/HamoniKR-build)
-- HamoniKR (>= 1.4), ubuntu 18.04, linuxmint (>= 19) 에서 테스트
+```bash
+# 현재 배포판에서 자동 빌드
+./build.sh
 
-## Manjaro
+# Docker를 사용한 빌드 (권장)
+./build.sh --docker ubuntu
+```
 
-[Manjaro 에서 빌드하기](https://github.com/hamonikr/nimf/wiki/Manjaro-build)
- - Nimf Build after new Manjaro installed (manjaro-gnome-18.1.1-191015-linux53)
+## 📚 문서 가이드
 
-## 라즈베리파이 Manjaro ARM
+### 🔧 **빌드 및 설치**
+- **[Build Instructions](Build-Instructions)** - 통합 빌드 시스템 사용법
+- **[Installation Guide](Installation-Guide)** - 배포판별 설치 방법
+- **[Docker Build](Docker-Build)** - Docker를 사용한 빌드
 
-[Manjaro ARM 에서 빌드하기](https://github.com/hamonikr/nimf/wiki/Manjaro---RASPBERRY-PI-4-XFCE)
- - Nimf Build after new Manjaro-RASPBERRY-PI-4-XFCE
+### ⚙️ **설정 및 사용**
+- **[Configuration](Configuration)** - Nimf 설정 및 사용법
+- **[Keyboard Layouts](Keyboard-Layouts)** - 한글 자판 배열 추가
+- **[Troubleshooting](Troubleshooting)** - 문제 해결 가이드
 
-## Armbian
+### 🌍 **배포판별 가이드**
+- **[Ubuntu & Debian](Ubuntu-Debian)** - 데비안 계열 배포판
+- **[Fedora & CentOS](Fedora-CentOS)** - RPM 기반 배포판  
+- **[Arch Linux](Arch-Linux)** - Arch 계열 배포판
+- **[openSUSE](openSUSE)** - openSUSE 배포판
 
-[Armbian 에서 빌드하기](https://github.com/hamonikr/nimf/wiki/Armbian-build)
-- OS: Armbian Bionic(kernel 5.3.y)
-- Chipset: Allwinner H3
-- Branch: 2020/01/01 02:00 기준 master
+### 🔬 **개발자 가이드**
+- **[Development Setup](Development-Setup)** - 개발 환경 설정
+- **[Architecture](Architecture)** - Nimf 아키텍처
+- **[API Documentation](API-Documentation)** - 개발 API 문서
 
-## Install CentOS 8 
-[CentOS8 nimf 입력기 빌드,적용 방법](https://blog.naver.com/dfnk5516/222074913406)
+### 🎯 **특수 환경**
+- **[ARM Platforms](ARM-Platforms)** - ARM64 지원 플랫폼
+- **[Embedded Systems](Embedded-Systems)** - 임베디드 시스템
+
+## 📦 주요 특징
+
+- **🌍 다국어 입력**: 한국어, 일본어, 중국어, 다국어(m17n) 지원
+- **🖥️ 플랫폼 지원**: GTK2/3/4, Qt5/6, Wayland, X11
+- **⚡ 가볍고 빠름**: 최소한의 리소스 사용
+- **🔧 확장 가능**: 모듈형 아키텍처
+- **📦 통합 빌드**: 모든 배포판 지원
+
+## 🆘 도움이 필요하신가요?
+
+- **[GitHub Issues](https://github.com/hamonikr/nimf/issues)** - 버그 리포트 및 기능 요청
+- **[HamoniKR Community](https://hamonikr.org)** - 커뮤니티 지원
+- **[Troubleshooting](Troubleshooting)** - 일반적인 문제 해결
+
+## 🤝 기여하기
+
+Nimf 프로젝트에 기여하고 싶으시다면:
+1. 저장소를 포크하세요
+2. 기능 브랜치를 만드세요 (`git checkout -b feature/amazing-feature`)
+3. 변경사항을 커밋하세요 (`git commit -m 'Add amazing feature'`)
+4. 브랜치에 푸시하세요 (`git push origin feature/amazing-feature`)
+5. Pull Request를 생성하세요
+
+---
+
+**📋 라이센스**: [LGPL-3.0](https://github.com/hamonikr/nimf/blob/master/COPYING) 
