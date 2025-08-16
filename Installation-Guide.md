@@ -2,29 +2,54 @@
 
 Nimf를 다양한 Linux 배포판에 설치하는 방법을 안내합니다.
 
-## 🚀 빠른 설치
+## 🚀 자동 설치 (권장)
+
+### 한 줄 명령으로 설치
+
+모든 지원 배포판에서 사용할 수 있는 자동 설치 스크립트입니다:
+
+```bash
+# curl 사용
+curl -fsSL https://raw.githubusercontent.com/hamonikr/nimf/master/install | sudo bash
+
+# 또는 wget 사용
+wget -qO- https://raw.githubusercontent.com/hamonikr/nimf/master/install | sudo -E bash -
+```
+
+**자동 설치 스크립트의 기능:**
+- ✅ 배포판 자동 감지 및 적절한 패키지 설치
+- ✅ **ibus 충돌 자동 해결** (ibus-daemon 비활성화)
+- ✅ 모든 데스크톱 환경용 환경 변수 자동 설정
+- ✅ Nimf를 기본 입력기로 설정
+- ✅ ARM64 아키텍처 지원
+
+## 🔧 수동 설치
 
 ### Ubuntu, Debian, LinuxMint
 
-#### 1. ibus 충돌 해결 (Ubuntu 21.10+)
+#### GitHub Releases에서 다운로드 (권장)
 ```bash
-# 방법 1: ibus 완전 제거 (권장)
-sudo apt purge ibus
+# 최신 릴리스 다운로드 (예: Ubuntu 24.04)
+wget https://github.com/hamonikr/nimf/releases/latest/download/nimf_1.4.0-1_amd64.deb
 
-# 방법 2: ibus-daemon 비활성화
-sudo mv /usr/bin/ibus-daemon /usr/bin/ibus-daemon.bak
+# 패키지 설치
+sudo dpkg -i nimf_*.deb
+sudo apt-get install -f  # 의존성 해결
+
+# 입력기 설정
+im-config -n nimf
 ```
 
-#### 2. Nimf 설치
+#### APT 저장소 사용
 ```bash
 # HamoniKR 저장소 추가
 wget -qO- https://pkg.hamonikr.org/add-hamonikr.apt | sudo -E bash -
 
-# 기본 설치 (한국어만)
-sudo apt install nimf nimf-libhangul
+# 코어 패키지 설치
+sudo apt install nimf
 
-# 전체 설치 (모든 언어)
-sudo apt install libnimf1 nimf nimf-anthy nimf-dev nimf-libhangul nimf-m17n nimf-rime
+# 다국어 지원 추가 (선택사항)
+sudo apt install nimf-i18n
 
 # 입력기 설정
 im-config -n nimf
@@ -35,10 +60,10 @@ im-config -n nimf
 #### 1. 패키지 설치
 ```bash
 # 최신 릴리스 다운로드
-wget https://github.com/hamonikr/nimf/releases/download/v1.3.8/nimf-1.3.8-1-any.pkg.tar.zst
+wget https://github.com/hamonikr/nimf/releases/latest/download/nimf-1.4.0-1-any.pkg.tar.zst
 
 # 패키지 설치
-sudo pacman -U ./nimf-1.3.8-1-any.pkg.tar.zst
+sudo pacman -U ./nimf-*.pkg.tar.zst
 ```
 
 #### 2. 환경 변수 설정
@@ -57,11 +82,11 @@ export XMODIFIERS="@im=nimf"
 
 #### 1. 패키지 설치
 ```bash
-# 최신 릴리스 다운로드
-wget https://github.com/hamonikr/nimf/releases/download/v1.3.8/nimf-1.3.8-1.fc40.x86_64.rpm
+# 최신 릴리스 다운로드 (Fedora 40+)
+wget https://github.com/hamonikr/nimf/releases/latest/download/nimf-1.4.0-1.fc40.x86_64.rpm
 
 # 패키지 설치
-sudo yum install ./nimf-1.3.8-1.fc40.x86_64.rpm
+sudo dnf install ./nimf-*.rpm
 ```
 
 ### openSUSE Leap
@@ -80,13 +105,9 @@ rpm -qa gpg-pubkey --qf "%{NAME}-%{VERSION}-%{RELEASE}\n" | grep e42665b8
 
 #### 2. 패키지 설치
 ```bash
-# 모든 언어 지원 버전
-wget https://github.com/hamonikr/nimf/releases/download/v1.3.8/nimf-1.3.8-2.opensuse_leap.x86_64.rpm
-sudo zypper install ./nimf-1.3.8-2.opensuse_leap.x86_64.rpm
-
-# 한국어만 지원 버전
-wget https://github.com/hamonikr/nimf/releases/download/v1.3.8/nimf-1.3.8-2.opensuse_leap.kr.x86_64.rpm
-sudo zypper install ./nimf-1.3.8-2.opensuse_leap.kr.x86_64.rpm
+# 최신 버전 다운로드 및 설치
+wget https://github.com/hamonikr/nimf/releases/latest/download/nimf-1.4.0-1.opensuse_leap.x86_64.rpm
+sudo zypper install ./nimf-*.rpm
 ```
 
 ## ⚙️ 설치 후 설정
@@ -144,31 +165,30 @@ im-chooser
 
 ## 📦 패키지 구성
 
-### 단일 통합 패키지에 포함된 내용
+### 모듈형 패키지 구조 (v1.3.9+)
 
+#### 코어 패키지 (`nimf`)
 - **입력 엔진**
-  - `nimf-libhangul`: 한국어 입력 (내장 libhangul)
-  - `nimf-anthy`: 일본어 입력
-  - `nimf-rime`: 중국어 입력
-  - `nimf-m17n`: 다국어 입력 (60+ 언어)
-  - `nimf-system-keyboard`: 시스템 키보드
+  - 한국어 입력 (내장 libhangul)
+  - 일본어 입력 (anthy)
+  - 중국어 입력 (rime)
+  - 시스템 키보드
 
 - **클라이언트 모듈**
-  - GTK2, GTK3 지원
-  - Qt5, Qt6 지원
+  - GTK2, GTK3, **GTK4** 지원
+  - Qt5, **Qt6** 지원
 
 - **서비스 모듈**
-  - 시스템 트레이 표시기
-  - Wayland 지원
+  - 시스템 트레이 표시기 (ayatana-appindicator)
+  - **향상된 Wayland** 지원
   - XIM 지원
   - 미리편집 창
   - 후보 창
 
-- **개발 파일**
-  - 헤더 파일
-  - 라이브러리
-  - pkg-config 파일
-  - API 문서
+#### 다국어 확장 패키지 (`nimf-i18n`)
+- **100+ 언어 지원** (m17n 기반)
+- 인도어, 동남아시아어, 중동어, 유럽어 등
+- 선택적 설치 가능
 
 ## 🐛 설치 문제 해결
 

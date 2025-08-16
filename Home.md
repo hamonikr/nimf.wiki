@@ -6,12 +6,23 @@
 
 ## 🚀 빠른 시작
 
+### 자동 설치 (권장)
 ```bash
-# 현재 배포판에서 자동 빌드
-./build.sh
+# 한 줄 명령으로 최신 버전 설치
+curl -fsSL https://raw.githubusercontent.com/hamonikr/nimf/master/install | sudo bash
 
-# Docker를 사용한 빌드 (권장)
-./build.sh --docker ubuntu
+# 또는 wget 사용
+wget -qO- https://raw.githubusercontent.com/hamonikr/nimf/master/install | sudo -E bash -
+```
+
+### Docker 기반 빌드
+```bash
+# 특정 배포판용 빌드
+./scripts/build-docker.sh ubuntu.2404
+./scripts/build-docker.sh debian.bookworm
+
+# 모든 플랫폼 빌드
+./scripts/build-docker.sh --all
 ```
 
 ## 📚 문서 가이드
@@ -29,11 +40,12 @@
 
 ## 📦 주요 특징
 
-- **🌍 다국어 입력**: 한국어, 일본어, 중국어, 다국어(m17n) 지원
-- **🖥️ 플랫폼 지원**: GTK2/3/4, Qt5/6, Wayland, X11
-- **⚡ 가볍고 빠름**: 최소한의 리소스 사용
-- **🔧 확장 가능**: 모듈형 아키텍처
-- **📦 통합 빌드**: 모든 배포판 지원
+- **🌍 다국어 입력**: 한국어, 일본어, 중국어, 100+ 언어(m17n) 지원
+- **🖥️ 플랫폼 지원**: GTK2/3/4, Qt5/6, Wayland, X11 완전 지원
+- **⚡ 가볍고 빠름**: 최소한의 리소스 사용과 빠른 시작
+- **🔧 모듈형 구조**: 코어 패키지 + 선택적 다국어 확장 (nimf-i18n)
+- **📦 통합 빌드**: ARM64 포함 모든 주요 배포판 지원
+- **🚀 자동 설치**: ibus 충돌 해결 및 환경 설정 자동화
 
 ## 🆘 도움이 필요하신가요?
 

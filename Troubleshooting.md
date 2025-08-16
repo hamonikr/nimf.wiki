@@ -130,32 +130,37 @@ systemctl --user mask ibus.service
 systemctl --user stop ibus.service
 ```
 
-### 4. Wayland에서의 문제
+### 4. Wayland에서의 문제 (v1.4.0+ 대폭 개선)
 
 #### 증상
 - Wayland 세션에서 입력기가 작동하지 않음
 - 일부 애플리케이션에서만 작동
 
-#### 해결 방법
+#### 해결 방법 (v1.4.0+ 개선사항)
 
-**1단계: Wayland 지원 확인**
+**1단계: 향상된 Wayland 지원 확인**
 ```bash
 echo $XDG_SESSION_TYPE  # wayland 출력 확인
+nimf --version  # 1.4.0+ 버전 확인
 ```
 
-**2단계: 환경 변수 설정**
+**2단계: 자동 Wayland 감지 (v1.4.0+)**
 ```bash
-# ~/.profile에 추가
+# Nimf 1.4.0+에서는 Wayland를 자동으로 감지하고 최적화됨
+# 대부분의 경우 추가 설정 불필요
+
+# 기본 환경 변수만 설정
 export GTK_IM_MODULE=nimf
 export QT_IM_MODULE=nimf
 export XMODIFIERS=@im=nimf
-export WAYLAND_DISPLAY=wayland-0
 ```
 
-**3단계: X11으로 강제 실행 (임시 해결)**
+**3단계: 고급 Wayland 설정 (필요시)**
 ```bash
-export GDK_BACKEND=x11
-export QT_QPA_PLATFORM=xcb
+# 특정 애플리케이션에서 문제가 있는 경우
+export WAYLAND_DISPLAY=wayland-0
+export GDK_BACKEND=wayland
+export QT_QPA_PLATFORM=wayland
 ```
 
 ### 5. 한글 입력이 깨지는 경우
@@ -188,7 +193,7 @@ export LANG=ko_KR.UTF-8
 ls -la /usr/share/libhangul/
 ```
 
-### 6. Qt6 애플리케이션에서 입력이 안 되는 경우
+### 6. Qt6 애플리케이션에서 입력이 안 되는 경우 (v1.4.0+ 개선)
 
 #### 증상
 - Qt6 기반 애플리케이션에서만 한글 입력 불가
@@ -199,6 +204,7 @@ ls -la /usr/share/libhangul/
 **1단계: Qt6 입력 모듈 확인**
 ```bash
 ls /usr/lib/*/qt6/plugins/platforminputcontexts/
+# libnimfqt6.so 파일이 있는지 확인
 ```
 
 **2단계: Qt6 환경 변수 설정**
@@ -207,13 +213,14 @@ export QT_IM_MODULE=nimf
 export QT6_IM_MODULE=nimf
 ```
 
-**3단계: Qt6 입력 모듈 재설치**
+**3단계: 향상된 Qt6 호환성 (v1.4.0+)**
 ```bash
-# Ubuntu/Debian
-sudo apt install --reinstall qt6-base-dev
+# Nimf 1.4.0+에서는 Qt6 호환성이 크게 개선됨
+# 대부분의 Qt6 애플리케이션에서 추가 설정 없이 작동
 
-# Fedora
-sudo dnf reinstall qt6-qtbase-devel
+# 문제가 지속되는 경우 nimf 재시작
+killall nimf
+nimf &
 ```
 
 ### 7. 시스템 트레이 아이콘이 보이지 않는 경우
@@ -278,21 +285,67 @@ killall nimf
 nimf &
 ```
 
-## 📊 성능 최적화
+## 🆕 v1.4.0 특화 문제 해결
 
-### 1. 시작 시간 개선
+### 1. 모듈형 패키지 관련 문제
+
+#### 다국어 입력이 안 되는 경우
+```bash
+# nimf-i18n 패키지 설치 확인
+dpkg -l | grep nimf-i18n  # Debian/Ubuntu
+rpm -qa | grep nimf-i18n  # Fedora/openSUSE
+
+# 설치되지 않은 경우
+sudo apt install nimf-i18n  # Debian/Ubuntu
+sudo dnf install nimf-i18n  # Fedora
+```
+
+### 2. GTK4 애플리케이션 문제
+
+#### GTK4 앱에서 입력이 안 되는 경우
+```bash
+# GTK4 IM 모듈 확인
+ls /usr/lib/*/gtk-4.0/*/immodules/im-nimf.so
+
+# 환경 변수 확인
+echo $GTK_IM_MODULE  # nimf 출력되어야 함
+
+# GTK4 IM 모듈 캐시 업데이트
+sudo gtk-query-immodules-4.0 --update-cache
+```
+
+### 3. ARM64 플랫폼 특화 문제
+
+#### ARM64에서 성능 저하
+```bash
+# ARM64 최적화 빌드 확인
+file /usr/bin/nimf  # ARM aarch64 출력 확인
+
+# 메모리 사용량 최적화
+echo 'vm.swappiness=10' | sudo tee -a /etc/sysctl.conf
+```
+
+## 📊 성능 최적화 (v1.4.0+ 개선)
+
+### 1. 향상된 시작 시간 (v1.4.0+)
 
 ```bash
+# 1.4.0+에서는 시작 시간이 대폭 개선됨
+# 추가 최적화가 필요한 경우에만:
+
 # 불필요한 입력 엔진 비활성화
 # ~/.config/nimf/nimf.conf 편집
 [Engines]
 enabled-engines=nimf-libhangul,nimf-system-keyboard
 ```
 
-### 2. 메모리 사용량 최적화
+### 2. 메모리 효율성 개선 (v1.4.0+)
 
 ```bash
-# 후보 창 크기 조정
+# 모듈형 구조로 메모리 사용량 최적화됨
+# nimf-i18n을 사용하지 않으면 자동으로 메모리 절약
+
+# 추가 최적화
 # nimf-settings → 후보 창 → 최대 항목 수 조정
 ```
 

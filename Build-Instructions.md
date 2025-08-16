@@ -1,71 +1,73 @@
 # Build Instructions
 
-Nimf는 **통합 빌드 시스템**을 제공하여 모든 Linux 배포판에서 일관된 빌드 환경을 제공합니다.
+Nimf는 **Docker 기반 통합 빌드 시스템**을 제공하여 모든 Linux 배포판에서 일관된 빌드 환경을 제공합니다.
 
 ## 🚀 빠른 빌드
-
-### 자동 빌드 (권장)
-
-```bash
-# 현재 시스템 자동 감지하여 빌드
-./build.sh
-
-# 특정 배포판 지정
-./build.sh ubuntu
-./build.sh fedora
-./build.sh arch
-```
 
 ### Docker 빌드 (권장)
 
 ```bash
-# Docker를 사용한 깨끗한 환경에서 빌드
-./build.sh --docker ubuntu
+# 특정 배포판용 빌드
+./scripts/build-docker.sh ubuntu.2404
+./scripts/build-docker.sh debian.bookworm
+./scripts/build-docker.sh fedora.latest
+./scripts/build-docker.sh arch
 
-# 모든 배포판에서 병렬 빌드
-./build.sh --docker --parallel --all
+# 모든 환경에서 테스트 빌드
+./scripts/build-docker.sh --all
 
-# 특정 배포판들만 빌드
-./build.sh --docker ubuntu fedora arch
+# ARM64 빌드 (멀티아키텍처)
+./scripts/build-docker-multiarch.sh ubuntu.2404.arm64
+./scripts/build-docker-multiarch.sh debian.bookworm.arm64
+```
+
+### 네이티브 빌드
+
+```bash
+# 소스에서 직접 빌드
+git clone --recurse-submodules https://github.com/hamonikr/nimf
+cd nimf
+./autogen.sh
+./configure --prefix=/usr --enable-gtk4 --enable-bundled-libhangul
+make -j$(nproc)
+sudo make install
 ```
 
 ## 📦 빌드 결과물
 
-통합 빌드 시스템은 **모든 기능이 포함된 단일 패키지**를 생성합니다:
+### ✅ 모듈형 패키지 구조 (v1.3.9+)
 
-### ✅ 포함된 기능들
-- **모든 입력 엔진**: 한국어(libhangul), 일본어(anthy), 중국어(rime), 다국어(m17n)
-- **모든 클라이언트 모듈**: GTK2, GTK3, Qt5, Qt6 지원
-- **모든 서비스 모듈**: 표시기, Wayland, XIM, 미리편집/후보 창
+#### 코어 패키지 (`nimf`)
+- **입력 엔진**: 한국어(내장 libhangul), 일본어(anthy), 중국어(rime)
+- **클라이언트 모듈**: GTK2/3/4, Qt5/6 완전 지원
+- **서비스 모듈**: ayatana-appindicator, 향상된 Wayland, XIM
 - **개발 파일**: 헤더, 라이브러리, pkg-config 파일
-- **내장 libhangul**: 외부 의존성 불필요
-- **Qt6 지원**: 지원 배포판에서 기본 활성화
+
+#### 다국어 확장 (`nimf-i18n`)
+- **100+ 언어**: m17n 기반 다국어 입력 엔진
+- **선택적 설치**: 필요한 경우에만 설치
 
 ### 📁 출력 위치
 ```
-build/
-├── DEBS/           # Debian/Ubuntu 패키지 (.deb)
-├── RPMS/           # RPM 패키지 (.rpm)
-├── ARCH/           # Arch Linux 패키지 (.pkg.tar.zst)
-└── docker-output/  # Docker 빌드 결과물
-    ├── ubuntu/
-    ├── fedora/
-    ├── opensuse/
-    └── arch/
+dist/
+├── ubuntu.2404/           # Ubuntu 24.04 패키지
+├── debian.bookworm/       # Debian Bookworm 패키지
+├── debian.trixie/         # Debian Trixie 패키지
+├── fedora.latest/         # Fedora 패키지
+├── opensuse/              # openSUSE 패키지
+└── arch/                  # Arch Linux 패키지
 ```
 
-## 🎯 지원 배포판
+## 🎯 지원 플랫폼
 
-| 배포판 | 패키지 형식 | 상태 | 빌드 방법 |
-|--------|-------------|------|-----------|
-| Ubuntu | .deb | ✅ 안정 | Native/Docker |
-| Debian | .deb | ✅ 안정 | Native/Docker |
-| LinuxMint | .deb | ✅ 안정 | Native/Docker |
-| HamoniKR | .deb | ✅ 안정 | Native/Docker |
-| Fedora | .rpm | ✅ 안정 | Docker |
-| openSUSE | .rpm | ✅ 안정 | Docker |
-| Arch Linux | .pkg.tar.zst | ✅ 안정 | Docker |
-| Manjaro | .pkg.tar.zst | ✅ 안정 | Docker |
+| 배포판 | 아키텍처 | 패키지 형식 | 상태 | 빌드 방법 |
+|--------|----------|-------------|------|-----------|
+| Ubuntu 24.04+ | x86_64, ARM64 | .deb | ✅ 안정 | Docker |
+| Debian Bookworm+ | x86_64, ARM64 | .deb | ✅ 안정 | Docker |
+| Debian Trixie | x86_64, ARM64 | .deb | ✅ 안정 | Docker |
+| Fedora 33+ | x86_64, ARM64 | .rpm | ✅ 안정 | Docker |
+| openSUSE Leap 15.6+ | x86_64, ARM64 | .rpm | ✅ 안정 | Docker |
+| Arch Linux | x86_64 | .pkg.tar.zst | ✅ 안정 | Docker |
 
 ## ⚙️ 고급 옵션
 
@@ -292,19 +294,29 @@ make -j$(nproc)
 sudo make install
 ```
 
-### Configure 옵션
+### Configure 옵션 (v1.3.9+)
 
 ```bash
---prefix=/usr                # 설치 경로
---enable-gtk-doc             # API 문서 생성
---enable-bundled-libhangul   # 내장 libhangul 사용
---enable-qt6                 # Qt6 지원 활성화
---disable-nimf-anthy         # 일본어 입력 비활성화
---disable-nimf-m17n          # 다국어 입력 비활성화
---disable-nimf-rime          # 중국어 입력 비활성화
---with-im-config-data        # im-config 데이터 설치
---with-imsettings-data       # imsettings 데이터 설치
---disable-hardening          # 하드닝 비활성화
+# 기본 옵션
+--prefix=/usr                    # 설치 경로
+--enable-gtk-doc                 # API 문서 생성
+--enable-bundled-libhangul       # 내장 libhangul 사용
+
+# GTK/Qt 지원
+--enable-gtk4                    # GTK4 IM 모듈 빌드
+--with-gtk=3|4                   # nimf-settings의 GTK 버전 선택
+--enable-qt6                     # Qt6 지원 활성화
+
+# 엔진 토글
+--disable-nimf-libhangul         # 한국어 입력 비활성화
+--disable-nimf-anthy             # 일본어 입력 비활성화
+--disable-nimf-m17n              # 다국어 입력 비활성화
+--disable-nimf-rime              # 중국어 입력 비활성화
+
+# 플랫폼 지원
+--disable-x11                    # Wayland 전용 빌드
+--with-im-config-data            # im-config 데이터 설치
+--with-imsettings-data           # imsettings 데이터 설치
 ```
 
 ### 설정 및 활성화

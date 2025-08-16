@@ -6,26 +6,41 @@ Nimf를 ARM 기반 플랫폼에서 설치하고 사용하는 방법을 안내합
 
 | 플랫폼 | 아키텍처 | 상태 | 설치 방법 |
 |--------|----------|------|-----------|
-| 라즈베리파이 4 | ARM64 | ✅ 안정 | APT 저장소 |
+| 라즈베리파이 4 | ARM64 | ✅ 안정 | GitHub Releases/APT |
 | 오렌지파이 PC+ | ARM32 | ✅ 안정 | 소스 빌드 |
-| Armbian | ARM32/64 | ✅ 안정 | 소스 빌드 |
+| Armbian | ARM32/64 | ✅ 안정 | GitHub Releases/소스 |
 | Manjaro ARM | ARM64 | ✅ 안정 | 소스 빌드 |
 
 ## 🚀 라즈베리파이 4 (ARM64)
 
-### APT 저장소 사용 (권장)
+### GitHub Releases 사용 (권장)
 
-가장 간단하고 안정적인 설치 방법입니다.
+```bash
+# ARM64용 패키지 다운로드
+wget https://github.com/hamonikr/nimf/releases/latest/download/nimf_1.4.0-1_arm64.deb
+
+# 패키지 설치
+sudo dpkg -i nimf_*.deb
+sudo apt-get install -f  # 의존성 해결
+
+# 입력기 설정
+im-config -n nimf
+
+# 재부팅
+sudo reboot
+```
+
+### APT 저장소 사용 (대안)
 
 ```bash
 # HamoniKR 저장소 추가
 wget -qO- https://update.hamonikr.org/add-update-repo.apt | sudo -E bash -
 
-# 기본 설치 (한국어만)
-sudo apt install nimf nimf-libhangul
+# 코어 패키지 설치
+sudo apt install nimf
 
-# 전체 설치 (모든 언어 지원)
-sudo apt install libnimf1 nimf nimf-anthy nimf-dev nimf-libhangul nimf-m17n nimf-rime
+# 다국어 지원 추가 (선택사항)
+sudo apt install nimf-i18n
 
 # 입력기 설정
 im-config -n nimf
