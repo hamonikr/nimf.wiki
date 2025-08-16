@@ -13,12 +13,17 @@ Nimf는 **Docker 기반 통합 빌드 시스템**을 제공하여 모든 Linux �
 ./scripts/build-docker.sh fedora.latest
 ./scripts/build-docker.sh arch
 
+# ARM64 빌드
+./scripts/build-docker.sh ubuntu.2404.arm64
+./scripts/build-docker.sh debian.bookworm.arm64
+./scripts/build-docker.sh fedora.latest.arm64
+
 # 모든 환경에서 테스트 빌드
 ./scripts/build-docker.sh --all
 
-# ARM64 빌드 (멀티아키텍처)
-./scripts/build-docker-multiarch.sh ubuntu.2404.arm64
-./scripts/build-docker-multiarch.sh debian.bookworm.arm64
+# 추가 옵션들
+./scripts/build-docker.sh ubuntu.2404 --interactive  # 빌드 후 셸 실행
+./scripts/build-docker.sh debian.trixie --clean      # 기존 이미지 삭제 후 빌드
 ```
 
 ### 네이티브 빌드
@@ -62,45 +67,37 @@ dist/
 
 | 배포판 | 아키텍처 | 패키지 형식 | 상태 | 빌드 방법 |
 |--------|----------|-------------|------|-----------|
+| Ubuntu 22.04+ | x86_64 | .deb | ✅ 안정 | Docker |
 | Ubuntu 24.04+ | x86_64, ARM64 | .deb | ✅ 안정 | Docker |
-| Debian Bookworm+ | x86_64, ARM64 | .deb | ✅ 안정 | Docker |
+| Debian Bookworm | x86_64, ARM64 | .deb | ✅ 안정 | Docker |
 | Debian Trixie | x86_64, ARM64 | .deb | ✅ 안정 | Docker |
-| Fedora 33+ | x86_64, ARM64 | .rpm | ✅ 안정 | Docker |
-| openSUSE Leap 15.6+ | x86_64, ARM64 | .rpm | ✅ 안정 | Docker |
+| Debian Sid | x86_64 | .deb | ✅ 안정 | Docker |
+| Fedora Latest | x86_64, ARM64 | .rpm | ✅ 안정 | Docker |
+| openSUSE Leap 15.6 | x86_64, ARM64 | .rpm | ✅ 안정 | Docker |
 | Arch Linux | x86_64 | .pkg.tar.zst | ✅ 안정 | Docker |
 
 ## ⚙️ 고급 옵션
 
-### 빌드 옵션
+### Docker 빌드 옵션
 
 ```bash
-# 사용자 정의 설정 파일 사용
-./build.sh --config my-config.yaml
+# 빌드만 수행 (패키지 생성 안함)
+./scripts/build-docker.sh ubuntu.2404 --build-only
 
-# 소스만 빌드 (패키지 생성 안함)
-./build.sh --source-only
+# 패키지만 생성 (빌드 스킵)
+./scripts/build-docker.sh debian.bookworm --package-only
 
-# 의존성 설치 건너뛰기
-./build.sh --no-deps
+# 빌드 후 대화형 셸 실행
+./scripts/build-docker.sh fedora.latest --interactive
 
-# 상세 출력 모드
-./build.sh --verbose
+# 기존 이미지 삭제 후 새로 빌드
+./scripts/build-docker.sh arch --clean
+
+# 모든 환경에서 테스트
+./scripts/build-docker.sh --all
 
 # 도움말 보기
-./build.sh --help
-```
-
-### Python API 직접 사용
-
-```bash
-# 네이티브 빌드
-python3 scripts/build-system.py
-
-# 특정 배포판 빌드
-python3 scripts/build-system.py --distrib fedora
-
-# Docker 빌드
-python3 scripts/docker-builder.py --distributions ubuntu fedora --parallel
+./scripts/build-docker.sh --help
 ```
 
 ## 🔧 배포판별 수동 빌드
@@ -122,12 +119,12 @@ git clone https://github.com/hamonikr/nimf.git
 cd nimf
 debuild -b -uc -us
 
-# 패키지 설치
+# 패키지 설치 (v1.4.0 모듈형 구조)
 cd ..
-sudo dpkg -i nimf_*.deb nimf-libhangul_*.deb
+sudo dpkg -i nimf_*.deb
 
-# 전체 패키지 설치 (모든 언어 지원)
-sudo dpkg -i *.deb
+# 다국어 지원 추가 (선택사항)
+sudo dpkg -i nimf-i18n_*.deb
 
 # 입력기 설정
 im-config -n nimf
@@ -294,27 +291,28 @@ make -j$(nproc)
 sudo make install
 ```
 
-### Configure 옵션 (v1.3.9+)
+### Configure 옵션 (v1.4.0)
 
 ```bash
 # 기본 옵션
 --prefix=/usr                    # 설치 경로
---enable-gtk-doc                 # API 문서 생성
---enable-bundled-libhangul       # 내장 libhangul 사용
+--disable-hardening              # 하드닝 비활성화
 
-# GTK/Qt 지원
---enable-gtk4                    # GTK4 IM 모듈 빌드
---with-gtk=3|4                   # nimf-settings의 GTK 버전 선택
---enable-qt6                     # Qt6 지원 활성화
-
-# 엔진 토글
+# 입력 엔진 토글
 --disable-nimf-libhangul         # 한국어 입력 비활성화
 --disable-nimf-anthy             # 일본어 입력 비활성화
 --disable-nimf-m17n              # 다국어 입력 비활성화
 --disable-nimf-rime              # 중국어 입력 비활성화
 
+# UI 툴킷 지원
+--enable-gtk4                    # GTK4 IM 모듈 빌드
+--enable-qt6                     # Qt6 지원 활성화
+--with-gtk=3|4                   # nimf-settings의 GTK 버전 선택
+
 # 플랫폼 지원
---disable-x11                    # Wayland 전용 빌드
+--disable-x11                    # Wayland 전용 빌드 (X11 비활성화)
+
+# 시스템 통합
 --with-im-config-data            # im-config 데이터 설치
 --with-imsettings-data           # imsettings 데이터 설치
 ```
