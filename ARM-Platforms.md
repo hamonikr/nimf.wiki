@@ -1,94 +1,94 @@
 # ARM Platforms
 
-Nimf를 ARM 기반 플랫폼에서 설치하고 사용하는 방법을 안내합니다.
+This guide explains how to install and use Nimf on ARM-based platforms.
 
-## 🎯 지원 플랫폼
+## 🎯 Supported Platforms
 
-| 플랫폼 | 아키텍처 | 상태 | 설치 방법 |
-|--------|----------|------|-----------|
-| 라즈베리파이 4 | ARM64 | ✅ 안정 | GitHub Releases/APT |
-| 오렌지파이 PC+ | ARM32 | ✅ 안정 | 소스 빌드 |
-| Armbian | ARM32/64 | ✅ 안정 | GitHub Releases/소스 |
-| Manjaro ARM | ARM64 | ✅ 안정 | 소스 빌드 |
+| Platform | Architecture | Status | Installation Method |
+|----------|--------------|--------|---------------------|
+| Raspberry Pi 4 | ARM64 | ✅ Stable | GitHub Releases/APT |
+| Orange Pi PC+ | ARM32 | ✅ Stable | Source Build |
+| Armbian | ARM32/64 | ✅ Stable | GitHub Releases/Source |
+| Manjaro ARM | ARM64 | ✅ Stable | Source Build |
 
-## 🚀 라즈베리파이 4 (ARM64)
+## 🚀 Raspberry Pi 4 (ARM64)
 
-### GitHub Releases 사용 (권장)
+### GitHub Releases (Recommended)
 
 ```bash
-# ARM64용 패키지 다운로드
+# Download ARM64 package
 wget https://github.com/hamonikr/nimf/releases/latest/download/nimf_1.4.0-1_arm64.deb
 
-# 패키지 설치
+# Install package
 sudo dpkg -i nimf_*.deb
-sudo apt-get install -f  # 의존성 해결
+sudo apt-get install -f  # Resolve dependencies
 
-# 입력기 설정
+# Configure input method
 im-config -n nimf
 
-# 재부팅
+# Reboot
 sudo reboot
 ```
 
-### APT 저장소 사용 (대안)
+### APT Repository (Alternative)
 
 ```bash
-# HamoniKR 저장소 추가
+# Add HamoniKR repository
 wget -qO- https://update.hamonikr.org/add-update-repo.apt | sudo -E bash -
 
-# 코어 패키지 설치
+# Install core package
 sudo apt install nimf
 
-# 다국어 지원 추가 (선택사항)
+# Add multilingual support (optional)
 sudo apt install nimf-i18n
 
-# 입력기 설정
+# Configure input method
 im-config -n nimf
 
-# 재부팅
+# Reboot
 sudo reboot
 ```
 
-### 소스에서 빌드
+### Build from Source
 
 ```bash
-# 의존성 설치
+# Install dependencies
 sudo apt install build-essential devscripts debhelper autoconf automake \
     libglib2.0-dev intltool gtk-doc-tools libgtk-3-dev libgtk2.0-dev \
     qtbase5-dev qt6-base-dev libayatana-appindicator3-dev librsvg2-bin \
     libhangul-dev anthy libxkbcommon-dev libxklavier-dev libm17n-dev \
     m17n-db librime-dev
 
-# 소스 다운로드 및 빌드
+# Download source and build
 git clone https://github.com/hamonikr/nimf.git
 cd nimf
 debuild -b -uc -us
 
-# 패키지 설치
+# Install packages
 cd ..
 sudo dpkg -i nimf_*.deb nimf-libhangul_*.deb
 
-# 전체 패키지 설치 (선택사항)
+# Install all packages (optional)
 sudo dpkg -i *.deb
 
-# 입력기 설정
+# Configure input method
 im-config -n nimf
 ```
 
-## 🍊 Armbian (오렌지파이 PC+)
+## 🍊 Armbian (Orange Pi PC+)
 
-### 환경 정보
+### Environment Information
 - **OS**: Armbian Bionic (kernel 5.3.y)
 - **Chipset**: Allwinner H3
-- **아키텍처**: ARM32 (armhf)
+- **Architecture**: ARM32 (armhf)
 
-### 빌드 및 설치
+### Build and Install
 
 ```bash
-# 추가 의존성 설치 (Armbian 전용)
+# Install additional dependencies (Armbian specific)
 sudo apt install fakeroot libgtk-3-bin
 
-# 기본 의존성 설치
+# Install basic dependencies
 sudo apt install -y libglib2.0-dev intltool libgtk-3-dev libgtk2.0-dev \
     libqt4-dev qtbase5-dev qtbase5-private-dev libappindicator3-dev \
     librsvg2-bin libhangul-dev libanthy-dev anthy librime-dev \
@@ -96,78 +96,78 @@ sudo apt install -y libglib2.0-dev intltool libgtk-3-dev libgtk2.0-dev \
     libm17n-dev m17n-db gtk-doc-tools devscripts build-essential \
     debhelper fakeroot libgtk-3-bin
 
-# 소스 다운로드 및 빌드
+# Download source and build
 git clone https://github.com/hamonikr/nimf.git
 cd nimf
 debuild -b -uc -us
 
-# 패키지 설치
+# Install packages
 cd ..
 sudo dpkg -i ./libnimf1_*.deb
 sudo dpkg -i ./nimf_*.deb  
 sudo dpkg -i ./nimf-libhangul_*.deb
 
-# 입력기 설정
+# Configure input method
 im-config -n nimf
 
-# 재부팅
+# Reboot
 reboot
 ```
 
-### ⚠️ 주의사항
-- **빌드 시간**: 약 40분 이상 소요됩니다
-- **메모리**: 최소 1GB RAM 권장
-- **저장공간**: 빌드를 위해 최소 2GB 여유공간 필요
+### ⚠️ Notes
+- **Build Time**: Approximately 40+ minutes
+- **Memory**: Minimum 1GB RAM recommended
+- **Storage**: Minimum 2GB free space for build
 
-### 미리 빌드된 패키지 사용
+### Pre-built Packages
 
-[davidjung-kr](https://github.com/davidjung-kr)님이 제공하는 미리 빌드된 패키지를 사용할 수 있습니다:
+Pre-built packages provided by [davidjung-kr](https://github.com/davidjung-kr):
 
 ```bash
-# 미리 빌드된 패키지 다운로드
+# Download pre-built packages
 wget https://github.com/davidjung-kr/nimf-bin-armhf/releases/latest/download/nimf-armhf.tar.gz
 
-# 압축 해제 및 설치
+# Extract and install
 tar -xzf nimf-armhf.tar.gz
 cd nimf-armhf
 sudo dpkg -i *.deb
 
-# 입력기 설정
+# Configure input method
 im-config -n nimf
 reboot
 ```
 
-## 🐧 Manjaro ARM (라즈베리파이 4)
+## 🐧 Manjaro ARM (Raspberry Pi 4)
 
-### 환경 정보
+### Environment Information
 - **OS**: Manjaro ARM XFCE
-- **플랫폼**: 라즈베리파이 4
-- **아키텍처**: ARM64
+- **Platform**: Raspberry Pi 4
+- **Architecture**: ARM64
 
-### 빌드 및 설치
+### Build and Install
 
 ```bash
-# 특별한 ARM 브랜치 사용
+# Use special ARM branch
 git clone -b manjaro-arm --single-branch https://github.com/hamonikr/nimf.git
 
-# 의존성 설치
+# Install dependencies
 sudo pacman -S meson ninja qt5-tools base-devel
 
-# 빌드
+# Build
 cd nimf/manjaro-arm
 makepkg -s
 
-# 설치
+# Install
 sudo pacman -U nimf-*.pkg.tar.xz
 ```
 
-### 환경 설정
+### Environment Setup
 
 ```bash
-# ~/.xprofile 파일 생성/편집
+# Create/edit ~/.xprofile file
 nano ~/.xprofile
 
-# 다음 내용 추가
+# Add the following content
 export GTK_IM_MODULE=nimf
 export QT4_IM_MODULE="nimf"
 export QT_IM_MODULE=nimf
@@ -175,98 +175,98 @@ export XMODIFIERS="@im=nimf"
 nimf
 ```
 
-### 재부팅
+### Reboot
 ```bash
 sudo reboot
 ```
 
-## ⚙️ ARM 플랫폼 최적화
+## ⚙️ ARM Platform Optimization
 
-### 성능 최적화
+### Performance Optimization
 
-#### 메모리 사용량 최적화
+#### Memory Usage Optimization
 ```bash
-# 불필요한 입력 엔진 비활성화
-# ~/.config/nimf/nimf.conf 편집
+# Disable unnecessary input engines
+# Edit ~/.config/nimf/nimf.conf
 [Engines]
 enabled-engines=nimf-libhangul,nimf-system-keyboard
 ```
 
-#### CPU 사용량 최적화
+#### CPU Usage Optimization
 ```bash
-# 자동 완성 기능 비활성화 (선택사항)
-# nimf-settings → 한국어 → 자동 완성 비활성화
+# Disable auto-completion feature (optional)
+# nimf-settings → Korean → Disable auto-completion
 ```
 
-### 저전력 모드 설정
+### Low Power Mode Settings
 
 ```bash
-# 시스템 트레이 표시기 비활성화 (선택사항)
-# ~/.config/nimf/nimf.conf에서
+# Disable system tray indicator (optional)
+# In ~/.config/nimf/nimf.conf
 [General]
 show-tray-icon=false
 ```
 
-## 🐛 ARM 플랫폼 문제 해결
+## 🐛 ARM Platform Troubleshooting
 
-### 일반적인 문제들
+### Common Issues
 
-#### 1. 빌드 시간이 너무 오래 걸리는 경우
+#### 1. Build Takes Too Long
 ```bash
-# 병렬 빌드 옵션 조정 (CPU 코어 수에 맞게)
-make -j2  # 듀얼 코어의 경우
-make -j4  # 쿼드 코어의 경우
+# Adjust parallel build options (according to CPU cores)
+make -j2  # For dual core
+make -j4  # For quad core
 ```
 
-#### 2. 메모리 부족으로 빌드가 실패하는 경우
+#### 2. Build Fails Due to Memory Shortage
 ```bash
-# 스왑 파일 생성
+# Create swap file
 sudo fallocate -l 1G /swapfile
 sudo chmod 600 /swapfile
 sudo mkswap /swapfile
 sudo swapon /swapfile
 
-# 빌드 후 스왑 비활성화 (선택사항)
+# Disable swap after build (optional)
 sudo swapoff /swapfile
 sudo rm /swapfile
 ```
 
-#### 3. Qt 관련 오류 (ARM 플랫폼)
+#### 3. Qt Related Errors (ARM Platforms)
 ```bash
-# Qt4 관련 오류 시 Qt4 비활성화
+# Disable Qt4 on Qt4 related errors
 ./configure --disable-qt4
 
-# Qt6가 없는 경우 Qt6 비활성화
+# Disable Qt6 when Qt6 is not available
 ./configure --disable-qt6
 ```
 
-### ARM 특화 환경 변수
+### ARM-specific Environment Variables
 
 ```bash
-# ~/.bashrc에 추가
+# Add to ~/.bashrc
 export ARM_OPTIMIZATION=1
-export QT_QPA_PLATFORM=linuxfb  # 필요시
+export QT_QPA_PLATFORM=linuxfb  # If needed
 export QT_QPA_FONTDIR=/usr/share/fonts
 ```
 
-## 📊 성능 벤치마크
+## 📊 Performance Benchmarks
 
-### 라즈베리파이 4 성능
-- **시작 시간**: ~2초
-- **메모리 사용량**: ~15MB
-- **CPU 사용률**: ~1% (유휴 시)
+### Raspberry Pi 4 Performance
+- **Startup Time**: ~2 seconds
+- **Memory Usage**: ~15MB
+- **CPU Usage**: ~1% (idle)
 
-### 오렌지파이 PC+ 성능
-- **시작 시간**: ~3초
-- **메모리 사용량**: ~12MB
-- **CPU 사용률**: ~2% (유휴 시)
+### Orange Pi PC+ Performance
+- **Startup Time**: ~3 seconds
+- **Memory Usage**: ~12MB
+- **CPU Usage**: ~2% (idle)
 
-## 🔧 고급 설정
+## 🔧 Advanced Configuration
 
-### 크로스 컴파일 (고급 사용자)
+### Cross-compilation (Advanced Users)
 
 ```bash
-# x86_64에서 ARM64용 빌드
+# Build ARM64 on x86_64
 sudo apt install gcc-aarch64-linux-gnu
 
 export CC=aarch64-linux-gnu-gcc
@@ -278,10 +278,10 @@ export STRIP=aarch64-linux-gnu-strip
 make -j$(nproc)
 ```
 
-### Docker를 사용한 ARM 빌드
+### Docker-based ARM Build
 
 ```bash
-# ARM64 컨테이너에서 빌드
+# Build in ARM64 container
 docker run --platform linux/arm64 -v $(pwd):/workspace ubuntu:22.04 bash -c "
 cd /workspace && 
 apt update && 
@@ -290,14 +290,14 @@ apt install -y build-essential git &&
 "
 ```
 
-## 📱 임베디드 시스템 지원
+## 📱 Embedded System Support
 
-### 최소 요구사항
-- **RAM**: 256MB 이상 (권장: 512MB)
-- **저장공간**: 50MB 이상
-- **CPU**: ARMv7 이상
+### Minimum Requirements
+- **RAM**: 256MB or more (recommended: 512MB)
+- **Storage**: 50MB or more
+- **CPU**: ARMv7 or higher
 
-### 경량화 빌드
+### Lightweight Build
 ```bash
 ./configure --prefix=/usr \
     --disable-nimf-anthy \
@@ -307,9 +307,14 @@ apt install -y build-essential git &&
     --enable-bundled-libhangul
 ```
 
-## 📚 관련 문서
+## 🌐 Language Support
 
-- **[Build Instructions](Build-Instructions)** - 일반 빌드 가이드
-- **[Installation Guide](Installation-Guide)** - 설치 방법
-- **[Configuration](Configuration)** - 설정 및 사용법
-- **[Troubleshooting](Troubleshooting)** - 문제 해결 가이드 
+- **[🇺🇸 English Documentation](ARM-Platforms)** - This page
+- **[🇰🇷 한국어 문서](ARM-Platforms-ko)** - Korean documentation
+
+## 📚 Related Documentation
+
+- **[Build Instructions](Build-Instructions)** - General build guide
+- **[Installation Guide](Installation-Guide)** - Installation methods
+- **[Configuration](Configuration)** - Configuration and usage
+- **[Troubleshooting](Troubleshooting)** - Problem solving guide

@@ -1,77 +1,77 @@
 # Installation Guide
 
-Nimf를 다양한 Linux 배포판에 설치하는 방법을 안내합니다.
+This guide explains how to install Nimf on various Linux distributions.
 
-## 🚀 자동 설치 (권장)
+## 🚀 Automatic Installation (Recommended)
 
-### 한 줄 명령으로 설치
+### One-Line Installation
 
-모든 지원 배포판에서 사용할 수 있는 자동 설치 스크립트입니다:
+Automatic installation script available for all supported distributions:
 
 ```bash
-# curl 사용
+# Using curl
 curl -fsSL https://raw.githubusercontent.com/hamonikr/nimf/master/install | sudo bash
 
-# 또는 wget 사용
+# Or using wget
 wget -qO- https://raw.githubusercontent.com/hamonikr/nimf/master/install | sudo -E bash -
 ```
 
-**자동 설치 스크립트의 기능:**
-- ✅ 배포판 자동 감지 및 적절한 패키지 설치
-- ✅ **ibus 충돌 자동 해결** (ibus-daemon 비활성화)
-- ✅ 모든 데스크톱 환경용 환경 변수 자동 설정
-- ✅ Nimf를 기본 입력기로 설정
-- ✅ ARM64 아키텍처 지원
+**Automatic Installation Script Features:**
+- ✅ Automatic distribution detection and appropriate package installation
+- ✅ **Automatic ibus conflict resolution** (disables ibus-daemon)
+- ✅ Automatic environment variable setup for all desktop environments
+- ✅ Sets Nimf as the default input method
+- ✅ ARM64 architecture support
 
-## 🔧 수동 설치
+## 🔧 Manual Installation
 
 ### Ubuntu, Debian, LinuxMint
 
-#### GitHub Releases에서 다운로드 (권장)
+#### GitHub Releases Download (Recommended)
 ```bash
-# 최신 릴리스 다운로드 (예: Ubuntu 24.04)
+# Download latest release (e.g., Ubuntu 24.04)
 wget https://github.com/hamonikr/nimf/releases/latest/download/nimf_1.4.0-1_amd64.deb
 
-# 패키지 설치
+# Install package
 sudo dpkg -i nimf_*.deb
-sudo apt-get install -f  # 의존성 해결
+sudo apt-get install -f  # Resolve dependencies
 
-# 입력기 설정
+# Configure input method
 im-config -n nimf
 ```
 
-#### APT 저장소 사용
+#### Using APT Repository
 ```bash
-# HamoniKR 저장소 추가
+# Add HamoniKR repository
 wget -qO- https://pkg.hamonikr.org/add-hamonikr.apt | sudo -E bash -
 
-# 코어 패키지 설치
+# Install core package
 sudo apt install nimf
 
-# 다국어 지원 추가 (선택사항)
+# Add multilingual support (optional)
 sudo apt install nimf-i18n
 
-# 입력기 설정
+# Configure input method
 im-config -n nimf
 ```
 
 ### Arch Linux, Manjaro
 
-#### 1. 패키지 설치
+#### Package Installation
 ```bash
-# 최신 릴리스 다운로드
+# Download latest release
 wget https://github.com/hamonikr/nimf/releases/latest/download/nimf-1.4.0-1-any.pkg.tar.zst
 
-# 패키지 설치
+# Install package
 sudo pacman -U ./nimf-*.pkg.tar.zst
 ```
 
-#### 2. 환경 변수 설정
+#### Environment Variable Setup
 ```bash
-# ~/.xprofile 파일 편집
+# Edit ~/.xprofile file
 vi ~/.xprofile
 
-# 다음 내용 추가
+# Add the following content
 export GTK_IM_MODULE=nimf
 export QT4_IM_MODULE="nimf"
 export QT_IM_MODULE=nimf
@@ -80,65 +80,65 @@ export XMODIFIERS="@im=nimf"
 
 ### Fedora, CentOS, RedHat
 
-#### 1. 패키지 설치
+#### Package Installation
 ```bash
-# 최신 릴리스 다운로드 (Fedora 40+)
+# Download latest release (Fedora 40+)
 wget https://github.com/hamonikr/nimf/releases/latest/download/nimf-1.4.0-1.fc40.x86_64.rpm
 
-# 패키지 설치
+# Install package
 sudo dnf install ./nimf-*.rpm
 ```
 
 ### openSUSE Leap
 
-#### 1. GPG 키 설치
+#### GPG Key Installation
 ```bash
-# GPG 키 다운로드
+# Download GPG key
 wget https://github.com/hamonikr/nimf/raw/master/RPM-GPG-KEY-nimf
 
-# GPG 키 설치
+# Install GPG key
 sudo rpm --import RPM-GPG-KEY-nimf
 
-# 설치된 키 확인
+# Verify installed key
 rpm -qa gpg-pubkey --qf "%{NAME}-%{VERSION}-%{RELEASE}\n" | grep e42665b8
 ```
 
-#### 2. 패키지 설치
+#### Package Installation
 ```bash
-# 최신 버전 다운로드 및 설치
+# Download and install latest version
 wget https://github.com/hamonikr/nimf/releases/latest/download/nimf-1.4.0-1.opensuse_leap.x86_64.rpm
 sudo zypper install ./nimf-*.rpm
 ```
 
-## ⚙️ 설치 후 설정
+## ⚙️ Post-Installation Setup
 
-### 1. 시스템 재부팅
+### 1. System Reboot
 ```bash
 sudo reboot
 ```
 
-### 2. 입력기 확인
-시스템 재부팅 후 Nimf가 자동으로 시작됩니다.
+### 2. Verify Input Method
+Nimf will start automatically after system reboot.
 
-### 3. 설정 도구 실행
+### 3. Run Configuration Tool
 ```bash
 nimf-settings
 ```
 
-## 🔧 고급 설정
+## 🔧 Advanced Configuration
 
-### 환경 변수 설정 (수동)
+### Environment Variable Setup (Manual)
 
-#### Bash/Zsh 사용자
+#### Bash/Zsh Users
 ```bash
-# ~/.bashrc 또는 ~/.zshrc에 추가
+# Add to ~/.bashrc or ~/.zshrc
 echo -e "\nexport GTK_IM_MODULE=nimf\nexport QT4_IM_MODULE=xim\nexport QT_IM_MODULE=nimf\nexport XMODIFIERS=@im=nimf" >> ~/.bashrc
 echo -e "\nexport GTK_IM_MODULE=nimf\nexport QT4_IM_MODULE=xim\nexport QT_IM_MODULE=nimf\nexport XMODIFIERS=@im=nimf" >> ~/.zshrc
 ```
 
-#### 시스템 전역 설정
+#### System-wide Configuration
 ```bash
-# /etc/environment에 추가
+# Add to /etc/environment
 sudo tee -a /etc/environment << EOF
 GTK_IM_MODULE=nimf
 QT4_IM_MODULE=xim
@@ -147,52 +147,52 @@ XMODIFIERS=@im=nimf
 EOF
 ```
 
-### im-config 사용 (Debian/Ubuntu)
+### Using im-config (Debian/Ubuntu)
 ```bash
-# im-config 실행
+# Run im-config
 im-config
 
-# nimf 선택 후 OK
+# Select nimf and click OK
 ```
 
-### im-chooser 사용 (Fedora/CentOS)
+### Using im-chooser (Fedora/CentOS)
 ```bash
-# im-chooser 실행
+# Run im-chooser
 im-chooser
 
-# nimf 선택
+# Select nimf
 ```
 
-## 📦 패키지 구성
+## 📦 Package Structure
 
-### 모듈형 패키지 구조 (v1.3.9+)
+### Modular Package Structure (v1.3.9+)
 
-#### 코어 패키지 (`nimf`)
-- **입력 엔진**
-  - 한국어 입력 (내장 libhangul)
-  - 일본어 입력 (anthy)
-  - 중국어 입력 (rime)
-  - 시스템 키보드
+#### Core Package (`nimf`)
+- **Input Engines**
+  - Korean input (built-in libhangul)
+  - Japanese input (anthy)
+  - Chinese input (rime)
+  - System keyboard
 
-- **클라이언트 모듈**
-  - GTK2, GTK3, **GTK4** 지원
-  - Qt5, **Qt6** 지원
+- **Client Modules**
+  - GTK2, GTK3, **GTK4** support
+  - Qt5, **Qt6** support
 
-- **서비스 모듈**
-  - 시스템 트레이 표시기 (ayatana-appindicator)
-  - **향상된 Wayland** 지원
-  - XIM 지원
-  - 미리편집 창
-  - 후보 창
+- **Service Modules**
+  - System tray indicator (ayatana-appindicator)
+  - **Enhanced Wayland** support
+  - XIM support
+  - Preedit window
+  - Candidate window
 
-#### 다국어 확장 패키지 (`nimf-i18n`)
-- **100+ 언어 지원** (m17n 기반)
-- 인도어, 동남아시아어, 중동어, 유럽어 등
-- 선택적 설치 가능
+#### Multilingual Extension Package (`nimf-i18n`)
+- **100+ language support** (m17n-based)
+- Indian, Southeast Asian, Middle Eastern, European languages, etc.
+- Optional installation
 
-## 🐛 설치 문제 해결
+## 🐛 Installation Troubleshooting
 
-### 1. 패키지 의존성 오류
+### 1. Package Dependency Errors
 ```bash
 # Ubuntu/Debian
 sudo apt update && sudo apt install -f
@@ -204,38 +204,38 @@ sudo dnf check-update && sudo dnf install --best --allowerasing
 sudo pacman -Syu
 ```
 
-### 2. 입력기가 작동하지 않는 경우
+### 2. Input Method Not Working
 ```bash
-# 환경 변수 확인
+# Check environment variables
 echo $GTK_IM_MODULE
 echo $QT_IM_MODULE
 echo $XMODIFIERS
 
-# nimf 프로세스 확인
+# Check nimf process
 ps aux | grep nimf
 
-# nimf 재시작
+# Restart nimf
 killall nimf
 nimf
 ```
 
-### 3. Qt 애플리케이션에서 입력이 안 되는 경우
+### 3. Qt Applications Input Issues
 ```bash
-# Qt 입력 모듈 확인
+# Check Qt input modules
 ls /usr/lib/*/qt*/plugins/platforminputcontexts/
 
-# Qt 환경 변수 설정
+# Set Qt environment variables
 export QT_IM_MODULE=nimf
 ```
 
-### 4. Wayland에서 문제가 있는 경우
+### 4. Wayland Issues
 ```bash
-# X11으로 강제 실행
+# Force X11 execution
 export GDK_BACKEND=x11
 export QT_QPA_PLATFORM=xcb
 ```
 
-## 🗑️ 완전 제거
+## 🗑️ Complete Removal
 
 ### Ubuntu/Debian
 ```bash
@@ -253,18 +253,18 @@ sudo yum remove nimf
 sudo pacman -Rns nimf
 ```
 
-### 설정 파일 제거
+### Remove Configuration Files
 ```bash
-# 사용자 설정 제거
+# Remove user configuration
 rm -rf ~/.config/nimf
 rm -rf ~/.local/share/nimf
 
-# 시스템 설정 제거 (선택사항)
+# Remove system configuration (optional)
 sudo rm -rf /etc/nimf
 ```
 
-## 📚 관련 문서
+## 📚 Related Documentation
 
-- **[Configuration](Configuration)** - Nimf 설정 방법
-- **[Troubleshooting](Troubleshooting)** - 문제 해결 가이드
-- **[Build Instructions](Build-Instructions)** - 소스에서 빌드하기 
+- **[Configuration (English)](Configuration-en)** - Nimf configuration methods
+- **[Troubleshooting (English)](Troubleshooting-en)** - Problem solving guide
+- **[Build Instructions (English)](Build-Instructions-en)** - Building from source

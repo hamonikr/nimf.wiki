@@ -1,392 +1,397 @@
 # Troubleshooting
 
-Nimf 사용 중 발생할 수 있는 일반적인 문제들과 해결 방법을 안내합니다.
+This guide covers common issues that may occur when using Nimf and their solutions.
 
-## 🔍 진단 도구
+## 🔍 Diagnostic Tools
 
-### 1. 기본 상태 확인
+### 1. Basic Status Check
 
 ```bash
-# Nimf 프로세스 확인
+# Check Nimf process
 ps aux | grep nimf
 
-# 환경 변수 확인
+# Check environment variables
 echo "GTK_IM_MODULE: $GTK_IM_MODULE"
 echo "QT_IM_MODULE: $QT_IM_MODULE"
 echo "XMODIFIERS: $XMODIFIERS"
 
-# 입력 모듈 파일 확인
+# Check input module files
 ls -la /usr/lib/*/gtk-*/*/immodules/im-nimf.so
 ls -la /usr/lib/*/qt*/plugins/platforminputcontexts/*nimf*
 ```
 
-### 2. 디버그 모드 실행
+### 2. Debug Mode Execution
 
 ```bash
-# Nimf 디버그 모드로 실행
+# Run Nimf in debug mode
 killall nimf
 G_MESSAGES_DEBUG=nimf nimf --debug
 
-# 별도 터미널에서 애플리케이션 실행
+# Run applications in separate terminal
 GTK_IM_MODULE=nimf gedit
 QT_IM_MODULE=nimf kate
 ```
 
-## 🚫 일반적인 문제들
+## 🚫 Common Issues
 
-### 1. 입력기가 전혀 작동하지 않는 경우
+### 1. Input Method Not Working At All
 
-#### 증상
-- 한글 입력이 전혀 되지 않음
-- Ctrl+Space를 눌러도 반응 없음
+#### Symptoms
+- No Korean input at all
+- No response when pressing Ctrl+Space
 
-#### 해결 방법
+#### Solutions
 
-**1단계: 환경 변수 확인**
+**Step 1: Check Environment Variables**
 ```bash
-# ~/.bashrc 또는 ~/.zshrc에 추가
+# Add to ~/.bashrc or ~/.zshrc
 export GTK_IM_MODULE=nimf
 export QT_IM_MODULE=nimf
 export XMODIFIERS=@im=nimf
 
-# 설정 적용
+# Apply settings
 source ~/.bashrc
 ```
 
-**2단계: im-config 설정 (Ubuntu/Debian)**
+**Step 2: Configure im-config (Ubuntu/Debian)**
 ```bash
 im-config -n nimf
 ```
 
-**3단계: Nimf 재시작**
+**Step 3: Restart Nimf**
 ```bash
 killall nimf
 nimf &
 ```
 
-### 2. 특정 애플리케이션에서만 작동하지 않는 경우
+### 2. Not Working in Specific Applications
 
-#### GTK 애플리케이션 (Firefox, LibreOffice, gedit 등)
+#### GTK Applications (Firefox, LibreOffice, gedit, etc.)
 
 ```bash
-# GTK 입력 모듈 확인
+# Check GTK input modules
 ls /usr/lib/*/gtk-*/*/immodules/im-nimf.so
 
-# GTK 입력 모듈 캐시 업데이트
+# Update GTK input module cache
 sudo gtk-query-immodules-2.0 --update-cache
 sudo gtk-query-immodules-3.0 --update-cache
 
-# 애플리케이션 실행
+# Run application
 GTK_IM_MODULE=nimf firefox
 ```
 
-#### Qt 애플리케이션 (Kate, Konsole, VLC 등)
+#### Qt Applications (Kate, Konsole, VLC, etc.)
 
 ```bash
-# Qt 입력 모듈 확인
+# Check Qt input modules
 ls /usr/lib/*/qt*/plugins/platforminputcontexts/*nimf*
 
-# Qt 환경 변수 설정
+# Set Qt environment variables
 export QT_IM_MODULE=nimf
-export QT_QPA_PLATFORMTHEME=qt5ct  # 필요시
+export QT_QPA_PLATFORMTHEME=qt5ct  # If needed
 
-# 애플리케이션 실행
+# Run application
 kate
 ```
 
-#### Electron 애플리케이션 (VS Code, Discord 등)
+#### Electron Applications (VS Code, Discord, etc.)
 
 ```bash
-# Electron 애플리케이션용 설정
+# Configuration for Electron applications
 export GTK_IM_MODULE=nimf
 export XMODIFIERS=@im=nimf
 
-# VS Code 실행
+# Run VS Code
 code --enable-features=UseOzonePlatform --ozone-platform=wayland
 ```
 
-### 3. ibus와의 충돌 문제
+### 3. ibus Conflicts
 
-#### 증상
-- 입력기가 불안정하게 작동
-- 두 개의 입력기가 동시에 실행
+#### Symptoms
+- Input method works unstably
+- Two input methods running simultaneously
 
-#### 해결 방법
+#### Solutions
 
-**방법 1: ibus 완전 제거 (권장)**
+**Method 1: Complete ibus Removal (Recommended)**
 ```bash
 sudo apt purge ibus
 sudo apt autoremove
 ```
 
-**방법 2: ibus-daemon 비활성화**
+**Method 2: Disable ibus-daemon**
 ```bash
 sudo mv /usr/bin/ibus-daemon /usr/bin/ibus-daemon.bak
 ```
 
-**방법 3: ibus 서비스 비활성화**
+**Method 3: Disable ibus Service**
 ```bash
 systemctl --user mask ibus.service
 systemctl --user stop ibus.service
 ```
 
-### 4. Wayland에서의 문제 (v1.4.0+ 대폭 개선)
+### 4. Wayland Issues (v1.4.0+ Greatly Improved)
 
-#### 증상
-- Wayland 세션에서 입력기가 작동하지 않음
-- 일부 애플리케이션에서만 작동
+#### Symptoms
+- Input method not working in Wayland session
+- Working only in some applications
 
-#### 해결 방법 (v1.4.0+ 개선사항)
+#### Solutions (v1.4.0+ Improvements)
 
-**1단계: 향상된 Wayland 지원 확인**
+**Step 1: Check Enhanced Wayland Support**
 ```bash
-echo $XDG_SESSION_TYPE  # wayland 출력 확인
-nimf --version  # 1.4.0+ 버전 확인
+echo $XDG_SESSION_TYPE  # Check wayland output
+nimf --version  # Check 1.4.0+ version
 ```
 
-**2단계: 자동 Wayland 감지 (v1.4.0+)**
+**Step 2: Automatic Wayland Detection (v1.4.0+)**
 ```bash
-# Nimf 1.4.0+에서는 Wayland를 자동으로 감지하고 최적화됨
-# 대부분의 경우 추가 설정 불필요
+# Nimf 1.4.0+ automatically detects and optimizes for Wayland
+# No additional configuration needed in most cases
 
-# 기본 환경 변수만 설정
+# Set basic environment variables only
 export GTK_IM_MODULE=nimf
 export QT_IM_MODULE=nimf
 export XMODIFIERS=@im=nimf
 ```
 
-**3단계: 고급 Wayland 설정 (필요시)**
+**Step 3: Advanced Wayland Configuration (If Needed)**
 ```bash
-# 특정 애플리케이션에서 문제가 있는 경우
+# For specific applications with issues
 export WAYLAND_DISPLAY=wayland-0
 export GDK_BACKEND=wayland
 export QT_QPA_PLATFORM=wayland
 ```
 
-### 5. 한글 입력이 깨지는 경우
+### 5. Korean Input Corruption
 
-#### 증상
-- 한글이 조합되지 않고 자모가 분리됨
-- 특정 자음이나 모음이 입력되지 않음
+#### Symptoms
+- Korean characters not composing, consonants and vowels separated
+- Specific consonants or vowels not inputting
 
-#### 해결 방법
+#### Solutions
 
-**1단계: 폰트 확인**
+**Step 1: Check Fonts**
 ```bash
-# 한글 폰트 설치
+# Install Korean fonts
 sudo apt install fonts-noto-cjk fonts-nanum
 ```
 
-**2단계: 로케일 설정**
+**Step 2: Locale Settings**
 ```bash
-# 로케일 확인
+# Check locale
 locale
 
-# 한국어 로케일 설정
+# Set Korean locale
 sudo locale-gen ko_KR.UTF-8
 export LANG=ko_KR.UTF-8
 ```
 
-**3단계: libhangul 설정 확인**
+**Step 3: Check libhangul Settings**
 ```bash
-# libhangul 데이터 확인
+# Check libhangul data
 ls -la /usr/share/libhangul/
 ```
 
-### 6. Qt6 애플리케이션에서 입력이 안 되는 경우 (v1.4.0+ 개선)
+### 6. Qt6 Applications Input Issues (v1.4.0+ Improved)
 
-#### 증상
-- Qt6 기반 애플리케이션에서만 한글 입력 불가
-- Qt5 애플리케이션은 정상 작동
+#### Symptoms
+- No Korean input only in Qt6-based applications
+- Qt5 applications work normally
 
-#### 해결 방법
+#### Solutions
 
-**1단계: Qt6 입력 모듈 확인**
+**Step 1: Check Qt6 Input Modules**
 ```bash
 ls /usr/lib/*/qt6/plugins/platforminputcontexts/
-# libnimfqt6.so 파일이 있는지 확인
+# Check if libnimfqt6.so file exists
 ```
 
-**2단계: Qt6 환경 변수 설정**
+**Step 2: Set Qt6 Environment Variables**
 ```bash
 export QT_IM_MODULE=nimf
 export QT6_IM_MODULE=nimf
 ```
 
-**3단계: 향상된 Qt6 호환성 (v1.4.0+)**
+**Step 3: Enhanced Qt6 Compatibility (v1.4.0+)**
 ```bash
-# Nimf 1.4.0+에서는 Qt6 호환성이 크게 개선됨
-# 대부분의 Qt6 애플리케이션에서 추가 설정 없이 작동
+# Nimf 1.4.0+ has greatly improved Qt6 compatibility
+# Works without additional configuration in most Qt6 applications
 
-# 문제가 지속되는 경우 nimf 재시작
+# If issues persist, restart nimf
 killall nimf
 nimf &
 ```
 
-### 7. 시스템 트레이 아이콘이 보이지 않는 경우
+### 7. System Tray Icon Not Visible
 
 #### GNOME
 ```bash
-# GNOME Shell 확장 설치
-# "TopIcons Plus" 또는 "AppIndicator and KStatusNotifierItem Support"
+# Install GNOME Shell extension
+# "TopIcons Plus" or "AppIndicator and KStatusNotifierItem Support"
 ```
 
 #### KDE Plasma
 ```bash
-# 시스템 트레이 설정 → 항목 → Nimf 활성화
+# System Tray Settings → Items → Enable Nimf
 ```
 
 #### XFCE
 ```bash
-# 패널 → 항목 추가 → 알림 영역
+# Panel → Add Items → Notification Area
 ```
 
-## 🔧 고급 문제 해결
+## 🆕 v1.4.0 Specific Troubleshooting
 
-### 1. 설정 파일 손상
+### 1. Modular Package Issues
+
+#### Multilingual Input Not Working
+```bash
+# Check nimf-i18n package installation
+dpkg -l | grep nimf-i18n  # Debian/Ubuntu
+rpm -qa | grep nimf-i18n  # Fedora/openSUSE
+
+# Install if not installed
+sudo apt install nimf-i18n  # Debian/Ubuntu
+sudo dnf install nimf-i18n  # Fedora
+```
+
+### 2. GTK4 Application Issues
+
+#### No Input in GTK4 Apps
+```bash
+# Check GTK4 IM module
+ls /usr/lib/*/gtk-4.0/*/immodules/im-nimf.so
+
+# Check environment variables
+echo $GTK_IM_MODULE  # Should output nimf
+
+# Update GTK4 IM module cache
+sudo gtk-query-immodules-4.0 --update-cache
+```
+
+### 3. ARM64 Platform Specific Issues
+
+#### Performance Degradation on ARM64
+```bash
+# Check ARM64 optimized build
+file /usr/bin/nimf  # Should output ARM aarch64
+
+# Optimize memory usage
+echo 'vm.swappiness=10' | sudo tee -a /etc/sysctl.conf
+```
+
+## 📊 Performance Optimization (v1.4.0+ Improved)
+
+### 1. Enhanced Startup Time (v1.4.0+)
 
 ```bash
-# 설정 파일 백업 및 초기화
+# Startup time greatly improved in 1.4.0+
+# Additional optimization only if needed:
+
+# Disable unnecessary input engines
+# Edit ~/.config/nimf/nimf.conf
+[Engines]
+enabled-engines=nimf-libhangul,nimf-system-keyboard
+```
+
+### 2. Memory Efficiency Improvements (v1.4.0+)
+
+```bash
+# Memory usage optimized with modular structure
+# Automatic memory savings when nimf-i18n is not used
+
+# Additional optimization
+# nimf-settings → Candidate Window → Adjust maximum items
+```
+
+### 3. CPU Usage Optimization
+
+```bash
+# Disable auto-completion feature (if needed)
+# nimf-settings → Korean → Disable auto-completion
+```
+
+## 🔧 Advanced Troubleshooting
+
+### 1. Configuration File Corruption
+
+```bash
+# Backup and reset configuration files
 mv ~/.config/nimf ~/.config/nimf.backup
 killall nimf
 nimf &
 ```
 
-### 2. 라이브러리 의존성 문제
+### 2. Library Dependency Issues
 
 ```bash
-# 라이브러리 의존성 확인
+# Check library dependencies
 ldd /usr/lib/*/gtk-*/*/immodules/im-nimf.so
 ldd /usr/lib/*/qt*/plugins/platforminputcontexts/libnimfqt*.so
 
-# 누락된 라이브러리 설치
+# Install missing libraries
 sudo apt install --fix-missing
 ```
 
-### 3. 권한 문제
+### 3. Permission Issues
 
 ```bash
-# 설정 파일 권한 확인
+# Check configuration file permissions
 ls -la ~/.config/nimf/
 
-# 권한 수정
+# Fix permissions
 chmod 755 ~/.config/nimf/
 chmod 644 ~/.config/nimf/*
 ```
 
-### 4. 메모리 누수 문제
+### 4. Memory Leak Issues
 
 ```bash
-# 메모리 사용량 확인
+# Check memory usage
 ps aux | grep nimf | awk '{print $6}'
 
-# Nimf 재시작
+# Restart Nimf
 killall nimf
 nimf &
 ```
 
-## 🆕 v1.4.0 특화 문제 해결
+## 🐛 Bug Reports
 
-### 1. 모듈형 패키지 관련 문제
+If issues persist, please create a bug report with the following information:
 
-#### 다국어 입력이 안 되는 경우
-```bash
-# nimf-i18n 패키지 설치 확인
-dpkg -l | grep nimf-i18n  # Debian/Ubuntu
-rpm -qa | grep nimf-i18n  # Fedora/openSUSE
-
-# 설치되지 않은 경우
-sudo apt install nimf-i18n  # Debian/Ubuntu
-sudo dnf install nimf-i18n  # Fedora
-```
-
-### 2. GTK4 애플리케이션 문제
-
-#### GTK4 앱에서 입력이 안 되는 경우
-```bash
-# GTK4 IM 모듈 확인
-ls /usr/lib/*/gtk-4.0/*/immodules/im-nimf.so
-
-# 환경 변수 확인
-echo $GTK_IM_MODULE  # nimf 출력되어야 함
-
-# GTK4 IM 모듈 캐시 업데이트
-sudo gtk-query-immodules-4.0 --update-cache
-```
-
-### 3. ARM64 플랫폼 특화 문제
-
-#### ARM64에서 성능 저하
-```bash
-# ARM64 최적화 빌드 확인
-file /usr/bin/nimf  # ARM aarch64 출력 확인
-
-# 메모리 사용량 최적화
-echo 'vm.swappiness=10' | sudo tee -a /etc/sysctl.conf
-```
-
-## 📊 성능 최적화 (v1.4.0+ 개선)
-
-### 1. 향상된 시작 시간 (v1.4.0+)
+### Information to Collect
 
 ```bash
-# 1.4.0+에서는 시작 시간이 대폭 개선됨
-# 추가 최적화가 필요한 경우에만:
-
-# 불필요한 입력 엔진 비활성화
-# ~/.config/nimf/nimf.conf 편집
-[Engines]
-enabled-engines=nimf-libhangul,nimf-system-keyboard
-```
-
-### 2. 메모리 효율성 개선 (v1.4.0+)
-
-```bash
-# 모듈형 구조로 메모리 사용량 최적화됨
-# nimf-i18n을 사용하지 않으면 자동으로 메모리 절약
-
-# 추가 최적화
-# nimf-settings → 후보 창 → 최대 항목 수 조정
-```
-
-### 3. CPU 사용량 최적화
-
-```bash
-# 자동 완성 기능 비활성화 (필요시)
-# nimf-settings → 한국어 → 자동 완성 비활성화
-```
-
-## 🐛 버그 리포트
-
-문제가 계속 발생하는 경우 다음 정보와 함께 버그 리포트를 작성해주세요:
-
-### 수집할 정보
-
-```bash
-# 시스템 정보
+# System information
 uname -a
 lsb_release -a
 
-# Nimf 버전
+# Nimf version
 nimf --version
 
-# 환경 변수
+# Environment variables
 env | grep -E "(GTK_IM|QT_IM|XMODIFIERS|LANG|LC_)"
 
-# 프로세스 정보
+# Process information
 ps aux | grep nimf
 
-# 로그 수집
+# Collect logs
 G_MESSAGES_DEBUG=nimf nimf --debug 2>&1 | tee nimf-debug.log
 ```
 
-### 버그 리포트 제출
+### Submit Bug Report
 
 - **GitHub Issues**: https://github.com/hamonikr/nimf/issues
 - **HamoniKR Community**: https://hamonikr.org
 
-## 📚 관련 문서
+## 🌐 Language Support
 
-- **[Configuration](Configuration)** - 상세 설정 방법
-- **[Installation Guide](Installation-Guide)** - 재설치 방법
-- **[Build Instructions](Build-Instructions)** - 소스에서 빌드하기 
+- **[🇺🇸 English Documentation](Troubleshooting)** - This page
+- **[🇰🇷 한국어 문서](Troubleshooting-ko)** - Korean documentation
+
+## 📚 Related Documentation
+
+- **[Configuration](Configuration)** - Detailed configuration methods
+- **[Installation Guide](Installation-Guide)** - Reinstallation methods
+- **[Build Instructions](Build-Instructions)** - Building from source
